@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photography Anthology</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;600&display=swap');
+
+        :root {
+            --bg: #0a0a0a;
+            --accent: #ffffff;
+            --gray: #1a1a1a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--accent);
+            font-family: 'Outfit', sans-serif;
+            padding: 40px 20px;
+        }
+
+        header {
+            max-width: 1200px;
+            margin: 0 auto 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 600;
+            letter-spacing: -2px;
+            text-transform: lowercase;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1rem;
+            max-width: 300px;
+            text-align: right;
+        }
+
+        /* The Grid */
+        .gallery {
+            max-width: 1200px;
+            margin: 0 auto;
+            column-count: 3; /* Creates the masonry effect */
+            column-gap: 20px;
+        }
+
+        .gallery-item {
+            background-color: var(--gray);
+            margin-bottom: 20px;
+            break-inside: avoid;
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.6s ease;
+            filter: brightness(0.8);
+        }
+
+        /* Caption Overlay */
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .overlay h3 {
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Hover Effects */
+        .gallery-item:hover img {
+            transform: scale(1.08);
+            filter: brightness(1.1);
+        }
+
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .gallery { column-count: 2; }
+        }
+
+        @media (max-width: 600px) {
+            .gallery { column-count: 1; }
+            header { flex-direction: column; align-items: flex-start; text-align: left; }
+            header p { text-align: left; margin-top: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>anthology.</h1>
+        <p>A visual exploration of light, shadow, and silent moments.</p>
+    </header>
+
+    <div class="gallery">
+        
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80" alt="Portrait">
+            <div class="overlay"><h3>Portrait Study 01</h3></div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=600&q=80" alt="Nature">
+            <div class="overlay"><h3>Natural Silence</h3></div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&h=900&q=80" alt="Forest">
+            <div class="overlay"><h3>Deep Forest</h3></div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=600&q=80" alt="City">
+            <div class="overlay"><h3>Midnight in Paris</h3></div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1493246507139-91e8bef99c02?auto=format&fit=crop&w=600&q=80" alt="Mountains">
+            <div class="overlay"><h3>High Altitude</h3></div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&h=800&q=80" alt="Peaks">
+            <div class="overlay"><h3>Mountain Range</h3></div>
+        </div>
+
+    </div>
+
+</body>
+</html>
